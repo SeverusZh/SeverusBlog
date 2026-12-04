@@ -1,0 +1,122 @@
+// =====================================================================
+// Archive — git log / 时间轴风格，按年份分组
+// =====================================================================
+
+.archive
+  max-width var(--content-max)
+  margin 0 auto
+
+.archive__head
+  margin-bottom var(--space-5)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.archive__head-cmd
+  color var(--accent)
+
+  &::before
+    content '$ '
+
+.archive__group
+  position relative
+  margin-bottom var(--space-6)
+  padding-left var(--space-5)
+
+  &::before
+    content ''
+    position absolute
+    left 7px
+    top 6px
+    bottom 0
+    width 1px
+    background linear-gradient(180deg, var(--accent-line-strong), var(--border-soft))
+
+.archive__year
+  position relative
+  display flex
+  align-items center
+  gap var(--space-3)
+  margin-bottom var(--space-3)
+  font-family var(--font-mono)
+  font-size var(--fs-lg)
+  font-weight 600
+  color var(--text-strong)
+
+  &::before
+    content ''
+    position absolute
+    left calc(-1 * var(--space-5) + 3px)
+    top 50%
+    width 9px
+    height 9px
+    margin-top -4px
+    border-radius 50%
+    background var(--accent)
+    box-shadow 0 0 10px var(--accent-glow)
+
+.archive__count
+  font-size var(--fs-xs)
+  font-weight 400
+  color var(--text-faint)
+
+.archive__list
+  margin 0
+  padding 0
+  list-style none
+
+.archive__item
+  position relative
+  display flex
+  align-items baseline
+  gap var(--space-3)
+  padding .3em 0
+
+  &::before
+    content ''
+    position absolute
+    left calc(-1 * var(--space-5) + 5px)
+    top .95em
+    width 5px
+    height 5px
+    border-radius 50%
+    background var(--bg-base)
+    border 1px solid var(--accent-muted)
+    transition background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease)
+
+  &:hover::before
+    background var(--accent)
+    border-color var(--accent)
+    box-shadow 0 0 8px var(--accent-glow)
+
+.archive__date
+  flex 0 0 auto
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+  font-variant-numeric tabular-nums
+
+.archive__title
+  font-size var(--fs-sm)
+  color var(--text-body)
+  line-height 1.6
+  transition color var(--dur-fast) var(--ease)
+
+  &:hover
+    color var(--accent)
+
+.archive__tags
+  flex 0 0 auto
+  margin-left auto
+  display none
+  gap var(--space-2)
+
+  @media screen and (min-width: 900px)
+    display flex
+
+@media screen and (max-width: 640px)
+  .archive__item
+    flex-wrap wrap
+
+  .archive__tags
+    display none

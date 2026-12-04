@@ -1,41 +1,22 @@
-<%- partial('_plugins/lazyload/source') %> 
-
-<%- partial('_plugins/analytics/index') %> 
-
-<%- partial('_plugins/statistics/index', {position: 'script'}) %> 
-
-<%- partial('_plugins/fancybox/source') %> 
-
-<%- partial('_plugins/math/mathjax/source') %> 
-
-<%- partial('_plugins/math/katex/source') %> 
-
-<%- partial('_plugins/mermaid/source') %> 
-
-<%- partial('_plugins/tag-plugins/fold/source') %> 
+<%- partial('_plugins/analytics/index') %>
+<%- partial('_plugins/statistics/index', {position: 'script'}) %>
+<%- partial('_plugins/tag-plugins/fold/source') %>
+<%- partial('_plugins/math/mathjax/source') %>
+<%- partial('_plugins/math/katex/source') %>
+<%- partial('_plugins/mermaid/source') %>
 
 <% if (page.comments && theme.comments.use) { %>
     <%- partial('_plugins/comments/disqus/source') %>
-
     <%- partial('_plugins/comments/disqusjs/source') %>
-    
     <%- partial('_plugins/comments/valine/source') %>
-
-    <%- partial('_plugins/comments/minivaline/source') %>
-    
     <%- partial('_plugins/comments/gitalk/source') %>
-    
-    <%- partial('_plugins/comments/gitment/source') %>
-
-    <%- partial('_plugins/comments/artalk/source') %>
-    
-    <%- partial('_plugins/comments/livere/source') %>
-    
-    <%- partial('_plugins/comments/changyan/source') %>
-
-    <%- partial('_plugins/comments/wildfire/source') %>
-    
-    <%- partial('_plugins/comments/twikoo/source') %>
+    <%- partial('_plugins/comments/utterances/source') %>
+    <%- partial('_plugins/comments/giscus/source') %>
 <% } %>
+
+<!-- 应用脚本：无第三方依赖，按依赖顺序延迟执行 -->
+<script defer src="<%= url_for('js/core.js') %>"></script>
+<script defer src="<%= url_for('js/ui.js') %>"></script>
+<script defer src="<%= url_for('js/search.js') %>"></script>
 
 <%- partial('./custom') %>

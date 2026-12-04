@@ -1,3 +1,20 @@
-<main class="main">
-    <%- partial('_plugins/search/local-search/source') %>
+<%
+var crumbs = [{label: 'severus', url: '/'}, {label: 'blog', url: '/archives/'}, {label: 'search'}];
+%>
+<main class="main" id="main-content">
+    <%- partial('_partial/breadcrumb', {crumbs: crumbs}) %>
+
+    <div class="search-page__head"><span class="search-page__cmd">grep -ri "" source/_posts</span></div>
+
+    <div class="search-box">
+        <span class="search-box__prompt" aria-hidden="true">&gt;</span>
+        <input class="search-box__input" id="search-input" type="search" maxlength="80"
+               placeholder="<%= __('search.placeholder') %>" autocomplete="off" spellcheck="false"
+               aria-label="搜索文章">
+    </div>
+
+    <div class="search-result" id="search-result">
+        <p class="search-result__notice" id="search-result__notice"></p>
+        <div class="search-result__list" id="search-result__list"></div>
+    </div>
 </main>

@@ -70,4 +70,5 @@ tags/index.html
 tags/博客搭建/index.html
 tags/网络安全/index.html
 tags/逆向/index.html
-tags/面试题/index.html
+tags/面试题/index.html
+about/index.html

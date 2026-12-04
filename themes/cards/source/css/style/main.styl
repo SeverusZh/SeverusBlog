@@ -1,8 +1,23 @@
-@import '_base/_defines.styl';
+// =====================================================================
+// SeverusBlog 样式入口
+// 产物路径保持 css/style/main.css（tools/expected-paths.txt 守卫）
+// =====================================================================
 
+@import '_base/tokens.styl';
 @import '_base/base.styl';
-@import '_layout/**';
+@import '_layout/layout.styl';
+@import '_layout/hero.styl';
 @import '_base/markdown.styl';
-@import '_pages/**';
-@import '_functions/**';
-@import '_plugins/**';
+@import '_base/code.styl';
+@import '_base/callout.styl';
+@import '_pages/home.styl';
+@import '_pages/post.styl';
+@import '_pages/toc.styl';
+@import '_pages/archive.styl';
+@import '_pages/tags.styl';
+@import '_pages/search.styl';
+@import '_pages/about.styl';
+@import '_layout/palette.styl';
+@import '_layout/lightbox.styl';
+@import '_plugins/note.styl';
+@import '_plugins/fold.styl';

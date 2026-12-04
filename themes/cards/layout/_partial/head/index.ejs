@@ -1,33 +1,42 @@
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="renderer" content="webkit">
+    <meta name="theme-color" content="#090C0B">
 
     <% if (page.robots) { %>
         <meta name="robots" content="<%= page.robots %>">
     <% } %>
 
-    <!-- 渲染优化 -->
-    <meta name="renderer" content="webkit">
-    <meta name="force-rendering" content="webkit">
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-    <meta name="HandheldFriendly" content="True" >
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
     <%- partial('./icon') %>
-
     <%- partial('./meta') %>
-
     <%- partial('./opengraph') %>
+
+    <!-- 自托管字体（SIL OFL 1.1）：预加载 latin 子集 -->
+    <link rel="preload" href="<%= url_for('fonts/jetbrains-mono-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= url_for('fonts/inter-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+
+    <!-- 自托管字体（SIL OFL 1.1）：@font-face 内联，url_for 保证子路径部署前缀正确 -->
+    <style>
+        @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url('<%= url_for('fonts/jetbrains-mono-latin.woff2') %>') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+        @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url('<%= url_for('fonts/jetbrains-mono-latin-ext.woff2') %>') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+        @font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url('<%= url_for('fonts/inter-latin.woff2') %>') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+        @font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url('<%= url_for('fonts/inter-latin-ext.woff2') %>') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    </style>
 
     <%- partial('./style') %>
 
-    <%- partial('_plugins/highlight/highlight/source') %>
-    <%- partial('_plugins/highlight/hljs/source') %>
-    <%- partial('_plugins/highlight/prismjs/source') %>
-
-    <%- partial('_plugins/darkmode/source') %>
-
-    <%- partial('_plugins/statistics/busuanzi/source') %>
+    <!-- 主题初始化：默认暗色黑绿，避免首屏闪烁 -->
+    <script>
+        (function () {
+            var mode = 'dark';
+            try {
+                var saved = localStorage.getItem('sb-color-scheme');
+                if (saved === 'light' || saved === 'dark') mode = saved;
+            } catch (e) {}
+            document.documentElement.setAttribute('data-user-color-scheme', mode);
+        })();
+    </script>
 
     <%- partial('./custom') %>
 </head>

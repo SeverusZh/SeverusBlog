@@ -1,0 +1,54 @@
+<%
+var crumbs = [{label: 'severus', url: '/'}, {label: 'about'}];
+var about = theme.about || {};
+%>
+<main class="main" id="main-content">
+    <%- partial('_partial/breadcrumb', {crumbs: crumbs}) %>
+
+    <div class="about">
+        <section class="about__head content-card">
+            <h1 class="about__name"><%= about.name || config.author %></h1>
+            <p class="about__role"><%= about.role %></p>
+            <div class="about__bio"><%- markdown(about.bio || '') %></div>
+            <div class="about__links">
+                <% (about.links || []).forEach(function (link) {
+                    var external = /^https?:\/\//.test(link.url);
+                %>
+                    <a class="hero__link" href="<%= external ? link.url : url_for(link.url) %>"<%- external ? ' target="_blank" rel="noopener noreferrer"' : '' %>><%= link.name %></a>
+                <% }); %>
+            </div>
+        </section>
+
+        <% if (about.focus && about.focus.length) { %>
+            <section>
+                <h2 class="about__section-title">focus</h2>
+                <ul class="about-list">
+                    <% about.focus.forEach(function (item) { %>
+                        <li class="about-list__item">
+                            <span class="about-list__label"><%= item.label %></span>
+                            <span><%= item.text %></span>
+                        </li>
+                    <% }); %>
+                </ul>
+            </section>
+        <% } %>
+
+        <% if (about.projects && about.projects.length) { %>
+            <section>
+                <h2 class="about__section-title">projects</h2>
+                <div class="about__grid">
+                    <% about.projects.forEach(function (project) { %>
+                        <div class="about-card">
+                            <h3 class="about-card__title"><%= project.name %></h3>
+                            <p class="about-card__desc"><%= project.desc %></p>
+                            <div class="about-card__meta"><%= project.meta %></div>
+                            <% if (project.url) { %>
+                                <a class="about-card__link" href="<%= project.url %>" target="_blank" rel="noopener noreferrer"><%= project.link_text || project.url %></a>
+                            <% } %>
+                        </div>
+                    <% }); %>
+                </div>
+            </section>
+        <% } %>
+    </div>
+</main>

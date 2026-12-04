@@ -1,0 +1,110 @@
+// =====================================================================
+// Search — /search/ 页面
+// =====================================================================
+
+.search-page__head
+  margin-bottom var(--space-5)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.search-page__cmd
+  color var(--accent)
+
+  &::before
+    content '$ '
+
+.search-box
+  display flex
+  align-items center
+  gap var(--space-3)
+  padding var(--space-3) var(--space-4)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius-lg)
+  transition border-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease)
+
+  &:focus-within
+    border-color var(--accent-line-strong)
+    box-shadow var(--glow)
+
+.search-box__prompt
+  font-family var(--font-mono)
+  color var(--accent)
+
+.search-box__input
+  flex 1 1 auto
+  min-width 0
+  padding 0
+  font-family var(--font-mono)
+  font-size var(--fs-sm)
+  color var(--text-body)
+  background transparent
+  border 0
+  outline none
+
+  &::placeholder
+    color var(--text-faint)
+
+.search-result
+  margin-top var(--space-5)
+
+.search-result__notice
+  margin-bottom var(--space-3)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.search-result__list
+  display grid
+  gap var(--space-3)
+
+.search-result__item
+  display block
+  padding var(--space-4)
+  color var(--text-body)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius-lg)
+  transition border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease)
+
+  &:hover
+    border-color var(--accent-line-strong)
+    transform translateY(-2px)
+    box-shadow 0 0 26px -14px var(--accent-glow)
+
+.search-result__title
+  margin 0 0 var(--space-1)
+  font-size var(--fs-md)
+  font-weight 600
+  color var(--text-strong)
+
+  mark
+    padding 0 .15em
+    color var(--accent)
+    background var(--accent-wash)
+    border-radius 2px
+
+.search-result__meta
+  display flex
+  flex-wrap wrap
+  gap var(--space-3)
+  margin-bottom var(--space-2)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.search-result__content
+  font-size var(--fs-sm)
+  line-height 1.7
+  color var(--text-muted)
+  display -webkit-box
+  -webkit-line-clamp 2
+  -webkit-box-orient vertical
+  overflow hidden
+
+  mark
+    padding 0 .15em
+    color var(--text-strong)
+    background var(--accent-wash)
+    border-radius 2px

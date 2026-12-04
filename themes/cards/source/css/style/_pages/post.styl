@@ -1,161 +1,205 @@
-.post-list
-    &>:last-child
-        margin-bottom 0
+// =====================================================================
+// Post — 文章详情页（沉浸式阅读 + 右侧固定目录）
+// =====================================================================
 
-.post-entry
-    margin-bottom var(--space)
-    position relative
+.post-layout
+  display grid
+  grid-template-columns minmax(0, 1fr) var(--toc-width)
+  gap var(--space-6)
+  align-items start
+
+  @media screen and (max-width: 1080px)
+    grid-template-columns minmax(0, 1fr)
+
+.post
+  min-width 0
+  padding var(--space-6)
+
+  @media screen and (max-width: 640px)
+    padding var(--space-5) var(--space-4)
+
+.post__header
+  padding-bottom var(--space-5)
+  margin-bottom var(--space-5)
+  border-bottom 1px solid var(--border-soft)
+
+.post__title
+  margin 0 0 var(--space-3)
+  font-size var(--fs-3xl)
+  font-weight 700
+  line-height 1.25
+  letter-spacing -.02em
+  color var(--text-strong)
+
+  @media screen and (max-width: 640px)
+    font-size var(--fs-2xl)
+
+.post__meta
+  display flex
+  flex-wrap wrap
+  align-items center
+  gap var(--space-2) var(--space-4)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+  a
+    color var(--text-muted)
 
     &:hover
-        -webkit-transform translateY(-5px)
-        -ms-transform translateY(-5px)
-        transform translateY(-5px)
-        -webkit-box-shadow 1px 10px 30px 0 rgba(0,0,0,0.1)
-        box-shadow 1px 10px 30px 0 rgba(0,0,0,.1)
+      color var(--accent)
 
-.post-entry__content
-    .post-entry__title
-        color var(--title-color)
-        margin-top 0
-        border none
-        font-size 1.5rem
-        font-weight 450
-        line-height 1.125
-
-.post-meta__cats
-.post-entry__tags
-    display inline-block
-    position relative
-    margin 1em 0 0
-    z-index 1
-
-    &:empty
-        display none
-
-.post-entry__link
-    position absolute
-    top 0
-    left 0
-    width 100%
-    height 100%
-    opacity 0
-    overflow hidden
-    text-indent -9999px
-    z-index 0
-
-.post-title
-    padding calc(var(--space)/2) 0 calc(var(--space)/2)
-    text-align center
-
-.post-meta__date
-    color #808080
-
-.post-entry__meta
-.post-title__meta
-    display block
-    z-index 1
-    position relative
-    font-size .8em
-    opacity .8
-    font-family rubik,sans-serif
-
-    &:empty
-        display none
-
-.post-entry__header
-.post__header
-    margin calc(var(--space) * -1) !important
-    margin-bottom calc(var(--space) / 2) !important
-    overflow hidden
-    border-radius $radius_main
-
-    &:empty
-        display none
-
-    .post-thumbnail
-        display -webkit-box
-        display -ms-flexbox
-        display flex
-        width 100%
-        padding-bottom 40%
-        background-size cover
-        background-repeat repeat
-        background-position 50% 50%
-        background-origin padding-box
-        background-attachment scroll
+.post__meta-item
+  display inline-flex
+  align-items center
+  gap var(--space-2)
 
 .post__content
-    p
-        line-height $lineheight
+  max-width var(--measure)
 
-    img
-        &.inline
-            display inline
+.post__footer
+  margin-top var(--space-6)
+  padding-top var(--space-5)
+  border-top 1px solid var(--border-soft)
 
-    div>img,p>img,div>picture>img,p>picture>img
-        display block
-        margin auto
-        border-radius 4px
-
-    span
-        img
-            display inline
-            margin auto
-
-
-.post__comments
-    max-width var(--content-width)
-    margin var(--space) auto
-    font-family rubik,sans-serif
-
-    &:empty
-        display none
+.post__tags
+  display flex
+  flex-wrap wrap
+  gap var(--space-2)
+  margin-bottom var(--space-4)
 
 .post-footer__meta
-    font-size 14px
-    margin-top 1.5rem
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
 
-    &>:last-child
-        margin-bottom 0
-
-    &:empty
-        display none
-
-.post-tags__link
-.post-cats__link
-    display inline-block
-    margin .35em
-    font-size .75em
-    text-decoration none
-    background-color var(--bg-cat-color)
-    color currentColor !important
-    padding 0.25rem 0.6rem 0.25rem 0.6rem
-    border-radius $radius_button
-
-.post-tags__link
-    background-color var(--bg-tag-color)
+  p
+    margin .25em 0
 
 .post__license
-    background-color rgb(245, 245, 245)
-    word-break break-all
-    margin 3em 0 1em 0
-    padding 0.5rem 0.8rem
-    border-left 4px solid rgb(244, 67, 54)
-    list-style none
+  margin-top var(--space-5)
+  padding var(--space-4)
+  font-size var(--fs-sm)
+  color var(--text-muted)
+  background var(--bg-elevated)
+  border 1px solid var(--border-soft)
+  border-radius var(--radius)
 
-    p 
-        margin 3px 1px 3px 1px
-        padding 0
+  p
+    margin .35em 0
 
-.post__expire
-    display none
-    margin calc(var(--space) / 2) var(--space) 0 var(--space)
-    padding .5rem .8rem
-    background #ffffc0
-    border-left 4px solid #fff000
-    list-style none
-    
-    p
-        color #947600
-        margin 3px 1px 3px 1px
-        padding 0
+  strong
+    color var(--text-strong)
+
+// 上一篇 / 下一篇
+.post-nav
+  display grid
+  grid-template-columns repeat(2, minmax(0, 1fr))
+  gap var(--space-4)
+  margin-top var(--space-6)
+
+  @media screen and (max-width: 720px)
+    grid-template-columns minmax(0, 1fr)
+
+.post-nav__link
+  display flex
+  flex-direction column
+  gap var(--space-1)
+  padding var(--space-4)
+  color var(--text-body)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius-lg)
+  transition border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease)
+
+  &:hover
+    border-color var(--accent-line-strong)
+    transform translateY(-2px)
+    box-shadow 0 0 26px -14px var(--accent-glow)
+
+  &.is-next
+    text-align right
+    align-items flex-end
+
+  @media screen and (max-width: 720px)
+    &.is-next
+      text-align left
+      align-items flex-start
+
+.post-nav__label
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.post-nav__title
+  font-size var(--fs-sm)
+  font-weight 600
+  color var(--text-strong)
+  line-height 1.5
+
+  .post-nav__link:hover &
+    color var(--accent)
+
+// 返回顶部
+.btt
+  position fixed
+  right var(--space-5)
+  bottom var(--space-5)
+  z-index 45
+  display inline-flex
+  align-items center
+  justify-content center
+  width 38px
+  height 38px
+  color var(--text-muted)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius)
+  cursor pointer
+  opacity 0
+  visibility hidden
+  transform translateY(6px)
+  transition opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease)
+
+  &.is-visible
+    opacity 1
+    visibility visible
+    transform translateY(0)
+
+  &:hover
+    color var(--accent)
+    border-color var(--accent-line-strong)
+    box-shadow var(--glow)
+
+  svg
+    width 16px
+    height 16px
+
+// 目录悬浮按钮（移动端）
+.toc-fab
+  position fixed
+  right var(--space-5)
+  bottom calc(var(--space-5) + 50px)
+  z-index 45
+  display none
+  align-items center
+  justify-content center
+  width 38px
+  height 38px
+  color var(--text-muted)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius)
+  cursor pointer
+
+  &:hover
+    color var(--accent)
+    border-color var(--accent-line-strong)
+    box-shadow var(--glow)
+
+  svg
+    width 16px
+    height 16px
+
+  @media screen and (max-width: 1080px)
+    display inline-flex

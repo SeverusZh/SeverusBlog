@@ -1,1 +1,16 @@
-<%- partial('_pages/post') %>
+<%
+var slug = (page.path || '').replace(/\/$/, '').split('/').pop() || page.title || 'page';
+var crumbs = [{label: 'severus', url: '/'}, {label: slug}];
+%>
+<main class="main" id="main-content">
+    <%- partial('_partial/breadcrumb', {crumbs: crumbs}) %>
+
+    <article class="post content-card">
+        <% if (page.title) { %>
+            <header class="post__header">
+                <h1 class="post__title"><%= page.title %></h1>
+            </header>
+        <% } %>
+        <div class="post__content prose"><%- page.content %></div>
+    </article>
+</main>

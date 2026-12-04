@@ -1,85 +1,92 @@
-<% page.cover = false; %>
+<%
+var slug = (page.path || '').replace(/\/$/, '').split('/').pop() || page.title || '';
+var crumbs = [
+    {label: 'severus', url: '/'},
+    {label: 'blog', url: '/archives/'},
+    {label: slug}
+];
+var tocEnabled = theme.meta.toc.enable && page.toc !== false;
+var tocOpts = {list_number: (theme.meta.toc.list_number || false), max_depth: 4, min_depth: 2};
+var updatedDiffers = page.updated && date(page.updated, 'YYYY-MM-DD') !== date(page.date, 'YYYY-MM-DD');
+%>
+<main class="main" id="main-content">
+    <%- partial('_partial/breadcrumb', {crumbs: crumbs}) %>
 
-<div class="post-title">
-    <h1 class="post-title__text">
-        <%= page.title || theme.meta.title %>
-    </h1>
-    <div class="post-title__meta">
-        <%- partial('_meta/date') %>
-        <%- partial('_meta/categories') %> 
-        <%- partial('_plugins/statistics/index', {position: 'page'}) %> 
+    <div class="post-layout">
+        <article class="post content-card">
+            <header class="post__header">
+                <h1 class="post__title"><%= page.title || theme.meta.title %></h1>
+                <div class="post__meta">
+                    <span class="post__meta-item">
+                        <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+                    </span>
+                    <% if (updatedDiffers) { %>
+                        <span class="post__meta-item"><%= __('post.updated') %><%= date(page.updated, 'YYYY-MM-DD') %></span>
+                    <% } %>
+                    <span class="post__meta-item"><%= word_count(page) %> 字</span>
+                    <span class="post__meta-item">约 <%= reading_time(page) %> 分钟</span>
+                </div>
+            </header>
+
+            <div class="post__content prose"><%- page.content %></div>
+
+            <footer class="post__footer">
+                <% if (page.tags && page.tags.length) { %>
+                    <div class="post__tags">
+                        <% page.tags.forEach(function (tag) { %>
+                            <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+                        <% }); %>
+                    </div>
+                <% } %>
+                <%- partial('_meta/copyright') %>
+                <%- partial('_meta/updated') %>
+            </footer>
+        </article>
+
+        <% if (tocEnabled) { %>
+            <aside class="post-side" id="post-side" aria-label="<%= __('post.toc') %>">
+                <div class="toc-card">
+                    <div class="toc-card__title"><%= __('post.toc') %></div>
+                    <%- toc(page.content, tocOpts) %>
+                </div>
+            </aside>
+
+            <button class="toc-fab" id="toc-fab" type="button" aria-label="打开<%= __('post.toc') %>" aria-expanded="false" aria-controls="toc-drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg>
+            </button>
+
+            <div class="toc-drawer" id="toc-drawer" hidden>
+                <div class="toc-drawer__backdrop" data-toc-close></div>
+                <div class="toc-drawer__panel" role="dialog" aria-modal="true" aria-label="<%= __('post.toc') %>">
+                    <div class="toc-drawer__head">
+                        <span><%= __('post.toc') %></span>
+                        <button class="icon-btn" type="button" data-toc-close aria-label="关闭目录">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <%- toc(page.content, tocOpts) %>
+                </div>
+            </div>
+        <% } %>
     </div>
-</div>
 
-<% if (theme.meta.toc.enable && page.toc !== false) { %>
-    <aside class="post-side">
-        <div class="post-side__toc">
-            <%- toc(page.content, {list_number: (theme.meta.toc.list_number || false), max_depth: 6, min_depth: 2}) %>
-        </div>
-    </aside>
-    <a class="btn-toc button" id="btn-toc" tabindex="0">
-        <svg viewBox="0 0 1024 1024" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-            <path d="M128 256h64V192H128zM320 256h576V192H320zM128 544h64v-64H128zM320 544h576v-64H320zM128 832h64v-64H128zM320 832h576v-64H320z" fill="currentColor"></path>
-        </svg>
-    </a>
-    <div class="toc-menus" id="toc-menus">
-        <div class="toc-title"><%= __('post.toc') %></div>
-        <%- toc(page.content, {list_number: (theme.meta.toc.list_number || false), max_depth: 6, min_depth: 2}) %>
-    </div>
-<% } %>
-
-<article class="post<% if (theme.meta.toc.enable && page.toc !== false) { %> post__with-toc<% } %> content-card">
-    <div class="post__header"><%- partial('_meta/thumbnail') %><%- partial('_meta/expire') %></div>
-    <div class="post__content">
-        <%- page.content %>
-    </div>
-    <%- partial('_meta/copyright') %> 
-    <%- partial('_meta/updated') %> 
-    <%- partial('_meta/tags') %> 
-</article>
-
-<% if (post.prev || post.next) { %>
-    <div class="nav">
-        <div class="nav__prev">
+    <% if (post.prev || post.next) { %>
+        <nav class="post-nav" aria-label="文章导航">
             <% if (post.prev) { %>
-                <a href="<%= url_for(post.prev.path) %>" class="nav__link">
-                    <div>
-                        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M589.088 790.624L310.464 512l278.624-278.624 45.248 45.248L400.96 512l233.376 233.376z" fill="#808080"></path></svg>
-                    </div>
-                    <div>
-                        <div class="nav__label">
-                            <%= __('post.prev') %>
-                        </div>
-                        <div class="nav__title">
-                            <%= post.prev.title || theme.meta.title %>
-                        </div>
-                    </div>
+                <a class="post-nav__link is-prev" href="<%= url_for(post.prev.path) %>" rel="prev">
+                    <span class="post-nav__label">← <%= __('post.prev') %></span>
+                    <span class="post-nav__title"><%= post.prev.title || theme.meta.title %></span>
                 </a>
+            <% } else { %>
+                <span></span>
             <% } %>
-        </div>
-        <div class="nav__next">
+
             <% if (post.next) { %>
-                <a href="<%= url_for(post.next.path) %>" class="nav__link">
-                    <div>
-                        <div class="nav__label">
-                            <%= __('post.next') %>
-                        </div>
-                        <div class="nav__title">
-                            <%= post.next.title || theme.meta.title %>
-                        </div>
-                    </div>
-                    <div>
-                        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M434.944 790.624l-45.248-45.248L623.04 512l-233.376-233.376 45.248-45.248L713.568 512z" fill="#808080"></path></svg>
-                    </div>
+                <a class="post-nav__link is-next" href="<%= url_for(post.next.path) %>" rel="next">
+                    <span class="post-nav__label"><%= __('post.next') %> →</span>
+                    <span class="post-nav__title"><%= post.next.title || theme.meta.title %></span>
                 </a>
             <% } %>
-        </div>
-    </div>
-<% } %>
-
-<% if (theme.comments.use && page.comments !== false) { %>
-    <div class="post__comments<% if (theme.meta.toc.enable && page.toc !== false) { %> post__with-toc<% } %> content-card" id="comment">
-        <%- partial('_plugins/comments/placeholder') %>
-    </div>
-<% } %>
-
+        </nav>
+    <% } %>
+</main>

@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="<%= config.language%>">
+<html lang="<%= config.language %>" data-root="<%= config.root %>" data-search="<%= url_for(theme.search.path || 'search.json') %>">
     <%- partial('_partial/head/index') %>
     <body>
-        <div id="app" tabindex="-1">
-            <%- partial('_partial/source/cover') %>
+        <a class="skip-link" href="#main-content">跳到正文</a>
+        <% if (is_post()) { %>
+            <%- partial('_partial/progress') %>
+        <% } %>
+        <div id="app">
+            <%- partial('_partial/source/header') %>
             <%- body %>
             <%- partial('_partial/source/footer', null, {cache: !config.relative_link}) %>
         </div>
+        <button class="btt" id="btt" type="button" aria-label="<%= __('navbar.top') %>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+        </button>
+        <%- partial('_partial/lightbox') %>
+        <%- partial('_partial/cmd-palette') %>
         <%- partial('_partial/scripts/index') %>
     </body>
 </html>

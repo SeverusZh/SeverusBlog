@@ -56,6 +56,8 @@ navbar:
       url: /tags/
     - name: 归档
       url: /archives/
+    - name: 关于
+      url: /about/
     - name: Github
       url: https://github.com/SeverusZh
 
@@ -81,50 +83,24 @@ cover:
 # 样式自定义
 # ---------------------------------------------------------------
 
-style: 
+style:
 
-  # 颜色配置
-  color: 
-    main_color: '#7b68ee'
-    main_color_dark: '#bb86fc'
-    selection_color: '#318efd'
+  # 颜色、字体、间距、圆角与语法高亮配色已全部迁移到设计 tokens：
+  #   themes/cards/source/css/style/_base/tokens.styl
+  # 暗色黑绿为默认主题；浅色通过 [data-user-color-scheme="light"] 启用。
+  # 语法高亮配色由 _base/code.styl 提供，不再加载 css/highlight/*.css。
+  # 下面这些键仅为兼容旧配置保留，不再参与渲染。
+  color:
+    main_color: '#00FF88'
+    main_color_dark: '#00FF88'
+    selection_color: '#00FF88'
 
-  # 弧度设置
-  radius: 
-    main_radius: 5px
-    
-  # 间距设置
-  space: 
+  radius:
+    main_radius: 8px
+
+  space:
     main_space: 3.5rem
-    sm_space: 1.5rem  # 当屏幕宽度小于 650px 时候启用
-
-  # 默认代码高亮
-  highlight: 
-
-    # 默认代码高亮主题
-    default: an-old-hope
-
-    # 暗色代码高亮主题
-    darkmode: a11y-dark
-
-  # highlight.js 代码高亮
-  hljs: 
-
-    # 默认代码高亮主题
-    default: an-old-hope
-
-    # 暗色代码高亮主题
-    darkmode: a11y-dark
-
-  # prismjs 代码高亮
-  prismjs: 
-
-    # 默认代码高亮主题
-    default: prism-material-oceanic
-
-    # 暗色代码高亮主题
-    darkmode: prism-base16-ateliersulphurpool.light
-
+    sm_space: 1.5rem
 
 
 # ---------------------------------------------------------------
@@ -409,7 +385,7 @@ search:
   field: # Page | Post | All（留空则同时生成文章和页面）
 
 # note 标签插件
-note: false
+note: true
 
 # fold 内容折叠插件
 fold: 
@@ -426,7 +402,8 @@ fancybox:
 back_to_top: false
 
 # 深色模式
-darkmode: true
+# 明暗切换已由自定义脚本接管（head 内联初始化 + js/ui.js），此项保持 false
+darkmode: false
 
 # Mermaid Diagrams
 mermaid: 
@@ -565,3 +542,60 @@ vendors:
     # - ''
 
 
+
+
+# ---------------------------------------------------------------
+# 首页 Hero（whoami 卡片）
+# ---------------------------------------------------------------
+
+hero:
+  name: Severus
+  bio: 记录网络安全、密码学实现优化与算法折腾的个人技术博客
+  focus:
+    - 网络安全
+    - 密码学 / AVX2
+    - LeetCode
+    - 逆向
+    - 博客搭建
+  links:
+    - name: GitHub
+      url: https://github.com/SeverusZh
+
+
+# ---------------------------------------------------------------
+# 关于页（/about/）
+# ---------------------------------------------------------------
+
+about:
+  name: Severus
+  role: 安全 / 密码学实现 / 算法
+  bio: |
+    个人技术博客，记录学习与折腾的过程。
+
+    关注方向：网络安全实验、密码学实现（Hawk 签名与验签的 AVX2 向量化优化）、
+    算法与面试题，以及博客搭建过程中的各种踩坑。
+  links:
+    - name: GitHub
+      url: https://github.com/SeverusZh
+    - name: 博客首页
+      url: /
+  focus:
+    - label: 安全
+      text: 网络侦察、企业渗透、防火墙、VPN、入侵检测、漏洞挖掘等课程实验记录
+    - label: 密码学
+      text: Hawk 签名与验签部分的 AVX2 向量化优化笔记
+    - label: 算法
+      text: LeetCode 题解、面试题与偶尔的逆向分析
+    - label: 基建
+      text: Hexo、GitHub Pages，以及图片、评论、搜索等配置踩坑
+  projects:
+    - name: SeverusBlog
+      desc: 本博客的写作源、构建配置与自定义主题
+      meta: Hexo 8 · GitHub Pages
+      url: https://github.com/SeverusZh/SeverusBlog
+      link_text: github.com/SeverusZh/SeverusBlog
+    - name: 更多仓库
+      desc: 其它开源项目与实验代码见 GitHub 主页
+      meta: github.com/SeverusZh
+      url: https://github.com/SeverusZh?tab=repositories
+      link_text: 查看全部仓库

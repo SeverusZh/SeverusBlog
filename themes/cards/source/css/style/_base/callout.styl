@@ -1,0 +1,82 @@
+// =====================================================================
+// Callout — 提示框（Note / Tip / Warning / Important / Caution）
+// 由 scripts/filters/content-enhance.js 从 > [!NOTE] 语法生成；
+// 同时兼容主题 note 标签插件的 .blockquote-note 结构
+// =====================================================================
+
+.prose
+  .callout,
+  .blockquote-note
+    margin var(--space-5) 0
+    padding var(--space-4) var(--space-5)
+    color var(--text-body)
+    background var(--accent-wash)
+    border 1px solid var(--border)
+    border-left 3px solid var(--accent)
+    border-radius 0 var(--radius) var(--radius) 0
+
+    > *:first-child
+      margin-top 0
+
+    > *:last-child
+      margin-bottom 0
+
+    p
+      margin .5em 0
+
+  .callout__title,
+  .blockquote-note__header
+    display flex
+    align-items center
+    gap var(--space-2)
+    margin-bottom var(--space-2)
+    font-family var(--font-mono)
+    font-size var(--fs-xs)
+    font-weight 600
+    letter-spacing .08em
+    text-transform uppercase
+    color var(--accent)
+
+    svg
+      width 14px
+      height 14px
+      fill currentColor
+
+  .blockquote-note__icon
+    display inline-flex
+
+  .callout--note
+    border-left-color var(--info)
+    background var(--info-wash)
+
+    .callout__title
+      color var(--info)
+
+  .callout--tip
+    border-left-color var(--accent)
+    background var(--accent-wash)
+
+    .callout__title
+      color var(--accent)
+
+  .callout--important
+    border-left-color var(--accent-2)
+    background var(--accent-wash-strong)
+
+    .callout__title
+      color var(--accent-2)
+
+  .callout--warning,
+  .callout--caution
+    border-left-color var(--warn)
+    background var(--warn-wash)
+
+    .callout__title
+      color var(--warn)
+
+  .callout--danger
+    border-left-color var(--danger)
+    background var(--danger-wash)
+
+    .callout__title
+      color var(--danger)

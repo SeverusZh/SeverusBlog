@@ -1,0 +1,17 @@
+<%
+var items = (typeof crumbs !== 'undefined' && crumbs) ? crumbs : [];
+%>
+<nav class="crumb" aria-label="面包屑">
+    <span class="crumb__prompt" aria-hidden="true">~</span>
+    <% items.forEach(function (item, i) {
+        var last = i === items.length - 1;
+    %>
+        <span class="crumb__sep" aria-hidden="true">/</span>
+        <% if (last || !item.url) { %>
+            <span class="crumb__current"<%- last ? ' aria-current="page"' : '' %>><%= item.label %></span>
+        <% } else { %>
+            <a href="<%= url_for(item.url) %>"><%= item.label %></a>
+        <% } %>
+    <% }); %>
+    <span class="crumb__cursor" aria-hidden="true">_</span>
+</nav>

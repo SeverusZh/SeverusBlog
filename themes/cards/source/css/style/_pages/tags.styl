@@ -1,0 +1,102 @@
+// =====================================================================
+// Tags — 标签分布与文章数量
+// =====================================================================
+
+.tags-head
+  margin-bottom var(--space-5)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.tags-head__cmd
+  color var(--accent)
+
+  &::before
+    content '$ '
+
+.tags-grid
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(190px, 1fr))
+  gap var(--space-3)
+
+.tag-card
+  display flex
+  flex-direction column
+  gap var(--space-3)
+  padding var(--space-4)
+  color var(--text-body)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius-lg)
+  transition border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur-fast) var(--ease)
+
+  &:hover
+    color var(--accent)
+    border-color var(--accent-line-strong)
+    transform translateY(-2px)
+    box-shadow 0 0 26px -14px var(--accent-glow)
+
+.tag-card__top
+  display flex
+  align-items center
+  justify-content space-between
+  gap var(--space-3)
+
+.tag-card__name
+  font-family var(--font-mono)
+  font-size var(--fs-sm)
+  overflow hidden
+  text-overflow ellipsis
+  white-space nowrap
+
+  &::before
+    content '#'
+    color var(--accent-muted)
+    margin-right .1em
+
+.tag-card__count
+  flex 0 0 auto
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+  padding .1em .5em
+  background var(--bg-elevated)
+  border 1px solid var(--border-soft)
+  border-radius 999px
+
+.tag-card__bar
+  position relative
+  height 2px
+  background var(--border-soft)
+  border-radius 2px
+  overflow hidden
+
+  &::after
+    content ''
+    position absolute
+    left 0
+    top 0
+    bottom 0
+    width var(--ratio, 0%)
+    background var(--accent)
+    opacity .75
+
+.tags-single__head
+  display flex
+  flex-wrap wrap
+  align-items baseline
+  gap var(--space-3)
+  margin-bottom var(--space-5)
+  font-family var(--font-mono)
+
+.tags-single__name
+  font-size var(--fs-xl)
+  color var(--text-strong)
+
+  &::before
+    content '#'
+    color var(--accent)
+
+.tags-single__count
+  font-size var(--fs-xs)
+  color var(--text-faint)

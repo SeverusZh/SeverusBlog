@@ -1,11 +1,9 @@
 <!-- meta -->
 <%
-var title = page.title || theme.meta.title || '';
-var keywords = page.keywords || '';
-if (!keywords) {
-    keywords += page.tags && page.tags.length > 0 ? page.tags.map(t => t.name).join(', ') : '';
-}
-keywords += config.keywords ? keywords ? ', ' + config.keywords : config.keywords : '';
+var siteTitle = config.title;
+var pageTitle = page.title || '';
+var title = pageTitle ? pageTitle + ' | ' + siteTitle : siteTitle;
+
 if (is_archive()) {
     title = __('navbar.archive');
     if (is_month()) {
@@ -13,21 +11,45 @@ if (is_archive()) {
     } else if (is_year()) {
         title += __('symbol.colon') + page.year;
     }
+    title += ' | ' + siteTitle;
 } else if (is_category()) {
-    title = __('navbar.category') + __('symbol.colon') + page.category;
+    title = __('navbar.category') + __('symbol.colon') + page.category + ' | ' + siteTitle;
 } else if (is_tag()) {
-    title = __('navbar.tag') + __('symbol.colon') + page.tag;
+    title = __('navbar.tag') + __('symbol.colon') + page.tag + ' | ' + siteTitle;
 } else if (is_home()) {
-    title = '';
+    title = siteTitle;
+}
+
+var keywords = page.keywords || '';
+if (!keywords && page.tags && page.tags.length > 0) {
+    keywords = page.tags.map(function (t) { return t.name; }).join(', ');
+}
+if (config.keywords) {
+    keywords = keywords ? keywords + ', ' + config.keywords : config.keywords;
+}
+
+var description = '';
+if (page.description) {
+    description = strip_html(page.description);
+} else if (is_post() && page.content) {
+    description = post_excerpt(page, 140);
+} else if (is_tag() && page.tag) {
+    description = __('navbar.tag') + __('symbol.colon') + page.tag;
+} else if (is_archive()) {
+    description = __('navbar.archive');
+} else {
+    description = config.description || (theme.hero && theme.hero.bio) || '';
 }
 %>
 
-<title><% if (title) { %><%= title %> | <% } %><%= config.title %></title>
+<title><%= title %></title>
 
 <% if (keywords) { %>
     <meta name="keywords" content="<%= keywords %>">
 <% } %>
-
-<% if (page.layout === 'search') { %>
+<% if (description) { %>
+    <meta name="description" content="<%= description %>">
+<% } %>
+<% if (page.permalink) { %>
     <link rel="canonical" href="<%= page.permalink %>">
 <% } %>

@@ -1,0 +1,129 @@
+// =====================================================================
+// About — 个人简介与项目卡片
+// =====================================================================
+
+.about
+  display grid
+  gap var(--space-5)
+
+.about__head
+  padding var(--space-6)
+
+  @media screen and (max-width: 640px)
+    padding var(--space-5) var(--space-4)
+
+.about__name
+  margin 0 0 var(--space-2)
+  font-size var(--fs-2xl)
+  font-weight 700
+  color var(--text-strong)
+
+.about__role
+  margin 0 0 var(--space-4)
+  font-family var(--font-mono)
+  font-size var(--fs-sm)
+  color var(--accent)
+
+.about__bio
+  margin 0
+  max-width var(--measure)
+  font-size var(--fs-md)
+  line-height var(--lh-body)
+  color var(--text-body)
+
+  p
+    margin 0 0 var(--space-3)
+
+.about__links
+  display flex
+  flex-wrap wrap
+  gap var(--space-3)
+  margin-top var(--space-5)
+
+.about__section-title
+  display flex
+  align-items center
+  gap var(--space-2)
+  margin 0 0 var(--space-3)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  letter-spacing .08em
+  text-transform uppercase
+  color var(--text-faint)
+
+  &::before
+    content '//'
+    color var(--accent-muted)
+
+.about__grid
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(260px, 1fr))
+  gap var(--space-4)
+
+.about-card
+  display flex
+  flex-direction column
+  gap var(--space-2)
+  padding var(--space-5)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius-lg)
+  transition border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease)
+
+  &:hover
+    border-color var(--accent-line-strong)
+    transform translateY(-2px)
+    box-shadow 0 0 26px -14px var(--accent-glow)
+
+.about-card__title
+  margin 0
+  font-size var(--fs-md)
+  font-weight 650
+  color var(--text-strong)
+
+.about-card__desc
+  margin 0
+  font-size var(--fs-sm)
+  line-height 1.7
+  color var(--text-muted)
+
+.about-card__meta
+  margin-top auto
+  padding-top var(--space-2)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.about-card__link
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--accent)
+
+.about-list
+  margin 0
+  padding 0
+  list-style none
+  display grid
+  gap var(--space-2)
+
+.about-list__item
+  display flex
+  align-items baseline
+  gap var(--space-3)
+  padding var(--space-3) var(--space-4)
+  font-size var(--fs-sm)
+  color var(--text-body)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius)
+
+  &::before
+    content '>'
+    font-family var(--font-mono)
+    color var(--accent)
+
+.about-list__label
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+  min-width 5em

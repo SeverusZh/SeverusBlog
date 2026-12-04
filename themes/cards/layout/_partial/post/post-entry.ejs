@@ -1,23 +1,21 @@
-<div class="post-entry__header"><%- partial('_meta/thumbnail') %></div>
-<div class="post-entry__content">
-    <h2 class="post-entry__title">
-        <%= post.title || theme.meta.title %>
+<article class="entry">
+    <div class="entry__meta">
+        <time class="entry__date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <span class="entry__dot" aria-hidden="true">·</span>
+        <span class="entry__rt">约 <%= reading_time(post) %> 分钟</span>
+    </div>
+
+    <h2 class="entry__title">
+        <a href="<%= url_for(post.link || post.path) %>"><%= post.title || theme.meta.title %></a>
     </h2>
-    <% if (post.excerpt) { %>
-        <%- post.excerpt %>
-    <% } else if (post.description) { %>
-        <p>
-            <%- strip_html(post.description) %>
-        </p>
-    <% } else if (theme.meta.auto_excerpt.enable) { %>
-        <p>
-            <%- strip_html(truncate(post.content, {length: theme.meta.auto_excerpt.length})) %>
-        </p>
-    <% } %>
-</div>
-<div class="post-entry__meta">
-    <%- partial('_meta/date') %>
-    <%- partial('_meta/categories') %> 
-</div>
-<%- partial('_meta/tags') %> 
-<a href="<%= url_for(post.link || post.path) %>" class="post-entry__link"><%= post.title || theme.meta.title %></a>
+
+    <p class="entry__excerpt"><%= post_excerpt(post, 140) %></p>
+
+    <div class="entry__tags">
+        <% (post.tags || []).forEach(function (tag) { %>
+            <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }); %>
+    </div>
+
+    <a class="entry__link" href="<%= url_for(post.link || post.path) %>" aria-hidden="true" tabindex="-1"></a>
+</article>

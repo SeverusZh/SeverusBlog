@@ -1,49 +1,48 @@
+<%
+var showFilter = (typeof showFilter !== 'undefined') ? showFilter : false;
+%>
 <% if (site.posts && site.posts.length > 0) { %>
-    <div class="post-list">
-        <% if (page.posts && page.posts.length > 0) { %>
-            <% page.posts.each((post) => { %>
-                <div class='post-entry content-card'>
-                    <%- partial('./post-entry', {post: post}) %>
-                </div>
-            <% }) %>
-        <% } %>
-    </div>
-    <% if (page.prev || page.next) { %>
-        <div class="nav">
-            <div class="nav__prev">
-                <% if (page.prev) { %>
-                    <a href="<%- url_for(page.prev_link) %>" class="nav__link">
-                        <div>
-                            <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M589.088 790.624L310.464 512l278.624-278.624 45.248 45.248L400.96 512l233.376 233.376z" fill="#808080"></path></svg>
-                        </div>
-                        <div>
-                            <div class="nav__label">
-                                <%= __('page.prev_page') %>
-                            </div>
-                            <div class="nav__title">
-                                <%= __('page.pagination', page.current - 1) %>
-                            </div>
-                        </div>
-                    </a>
-                <% } %>
-            </div>
-            <div class="nav__next">
-                <% if (page.next) { %>
-                    <a href="<%- url_for(page.next_link) %>" class="nav__link">
-                        <div>
-                            <div class="nav__label">
-                                <%= __('page.next_page') %>
-                            </div>
-                            <div class="nav__title">
-                                <%= __('page.pagination', page.current + 1) %>
-                            </div>
-                        </div>
-                        <div>
-                            <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M434.944 790.624l-45.248-45.248L623.04 512l-233.376-233.376 45.248-45.248L713.568 512z" fill="#808080"></path></svg>
-                        </div>
-                    </a>
-                <% } %>
-            </div>
+
+    <% if (showFilter) { %>
+        <div class="home__filter" id="home-filter" role="group" aria-label="按标签筛选文章">
+            <span class="home__filter-label">filter --tag</span>
+            <button class="chip is-active" type="button" data-tag="" aria-pressed="true">全部<span class="chip__count"><%= site.posts.length %></span></button>
+            <% site.tags.sort('length', -1).each(function (tag) { %>
+                <button class="chip" type="button" data-tag="<%= tag.name %>" aria-pressed="false">#<%= tag.name %><span class="chip__count"><%= tag.length %></span></button>
+            <% }); %>
         </div>
+        <div class="filter-status" id="filter-status" hidden>
+            <span id="filter-status__text"></span>
+            <button class="filter-status__clear" type="button" id="filter-clear">清除筛选</button>
+        </div>
+    <% } %>
+
+    <div class="post-list" id="post-list">
+        <% (page.posts || []).each(function (post) { %>
+            <%- partial('./post-entry', {post: post}) %>
+        <% }); %>
+    </div>
+
+    <% if (showFilter) { %>
+        <div class="post-list" id="filter-results" hidden></div>
+        <p class="home__empty" id="filter-empty" hidden>没有匹配该标签的文章。</p>
+    <% } %>
+
+    <% if (page.prev || page.next) { %>
+        <nav class="pager" aria-label="分页">
+            <% if (page.prev) { %>
+                <a class="pager__link pager__link--prev" href="<%- url_for(page.prev_link) %>" rel="prev">← <%= __('page.prev_page') %></a>
+            <% } else { %>
+                <span class="pager__link is-disabled" aria-hidden="true">← <%= __('page.prev_page') %></span>
+            <% } %>
+
+            <span class="pager__status"><%= page.current %> / <%= page.total %></span>
+
+            <% if (page.next) { %>
+                <a class="pager__link pager__link--next" href="<%- url_for(page.next_link) %>" rel="next"><%= __('page.next_page') %> →</a>
+            <% } else { %>
+                <span class="pager__link is-disabled" aria-hidden="true"><%= __('page.next_page') %> →</span>
+            <% } %>
+        </nav>
     <% } %>
 <% } %>

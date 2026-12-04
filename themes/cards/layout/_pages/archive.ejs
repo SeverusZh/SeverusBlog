@@ -1,46 +1,49 @@
-<main class='main'>
-    <% if (page.year || page.month) { %>
-		<%- partial('_partial/post/post-list') %>
-	<% } else { %>
-        <div class="archives">
-            <%
-            var yr = -1, pd = -1;
-            site.posts.sort('date', -1).forEach((post) => {
-                post.year = date(post.date, 'YYYY');
-                if (post.year !== yr) {
-                    yr = post.year;
-            %>
-                    <div class="archives-item">
-                        <div class="archives-left">
-                            <div class="archives-icon icon-lg"></div>
-                        </div>
-                        <div class="archives-content">
-                            <h3 class="archives-year"><%= yr %></h3>
-                        </div>
-                    </div>
-                <% } %>
-                <div class="archives-item">
-                    <div class="archives-left">
-                        <div class="archives-icon">
+<%
+var crumbs = [{label: 'severus', url: '/'}, {label: 'blog', url: '/archives/'}, {label: 'archives'}];
+if (page.year) {
+    crumbs.push({label: page.year + (page.month ? '/' + page.month : '')});
+}
+%>
+<main class="main" id="main-content">
+    <%- partial('_partial/breadcrumb', {crumbs: crumbs}) %>
 
-                        </div>
-                    </div>
-                    <span class="archives-content">
-                        <%= date(post.date, 'MM-DD') %>
-                        &nbsp;
-                        <a href="<%= url_for(post.link || post.path) %>">
-                            <span class="archives-title">
-                                <% if (post.title){ %>
-                                    <%= post.title %>
-                                <% } else if (post.date) { %>
-                                    <%= date(post.date, config.date_format) %>
-                                <% } %>
-                            </span>
-                        </a>
-                        <br><br>
-                    </span>
-                </div>
-            <% }) %>
+    <% if (page.year || page.month) { %>
+        <div class="archive__head">
+            <span class="archive__head-cmd">git log --since=<%= page.year %><%= page.month ? '-' + page.month : '' %></span>
+        </div>
+        <%- partial('_partial/post/post-list', {showFilter: false}) %>
+    <% } else { %>
+        <div class="archive">
+            <div class="archive__head">
+                <span class="archive__head-cmd">git log --oneline --decorate</span>
+            </div>
+
+            <%
+            var groups = {};
+            site.posts.sort('date', -1).each(function (post) {
+                var year = date(post.date, 'YYYY');
+                if (!groups[year]) groups[year] = [];
+                groups[year].push(post);
+            });
+            Object.keys(groups).sort(function (a, b) { return Number(b) - Number(a); }).forEach(function (year) {
+            %>
+                <section class="archive__group">
+                    <h2 class="archive__year"><%= year %><span class="archive__count"><%= groups[year].length %> 篇</span></h2>
+                    <ul class="archive__list">
+                        <% groups[year].forEach(function (post) { %>
+                            <li class="archive__item">
+                                <span class="archive__date"><%= date(post.date, 'MM-DD') %></span>
+                                <a class="archive__title" href="<%= url_for(post.link || post.path) %>"><%= post.title || theme.meta.title %></a>
+                                <span class="archive__tags">
+                                    <% (post.tags || []).forEach(function (tag) { %>
+                                        <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+                                    <% }); %>
+                                </span>
+                            </li>
+                        <% }); %>
+                    </ul>
+                </section>
+            <% }); %>
         </div>
     <% } %>
 </main>

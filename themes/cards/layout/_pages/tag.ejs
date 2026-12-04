@@ -1,30 +1,32 @@
-<% if (site.posts && site.posts.length > 0) { %>
-    <% if (page.layout == 'tag') { %>
-        <main class="main tagscloud">
-            <%- tagcloud({
-                min_font: 16, 
-                max_font: 35, 
-                amount: 999, 
-                color: true, 
-                start_color: '#ACB3C2', 
-                end_color: '#454D5D',
-            }) %>
-        </main>
-        <style>
-            .tagscloud a {
-                margin-right: 1em;
-                border-bottom: 1px solid #ACB3C2;
-                line-height: 65px;
-                white-space: nowrap;
-            }
-            .tagscloud a:hover {
-                border-bottom: 2px solid #454D5D;
-                text-decoration: none;
-            }
-        </style>
+<%
+var isCloud = page.layout === 'tag';
+var crumbs = [{label: 'severus', url: '/'}, {label: 'blog', url: '/archives/'}, {label: 'tags'}];
+if (!isCloud && page.tag) crumbs.push({label: page.tag});
+var tagObj = (!isCloud && page.tag) ? site.tags.find({name: page.tag}) : null;
+var tagCount = tagObj ? tagObj.length : (page.posts ? page.posts.length : 0);
+var totalPosts = site.posts.length || 1;
+%>
+<main class="main" id="main-content">
+    <%- partial('_partial/breadcrumb', {crumbs: crumbs}) %>
+
+    <% if (isCloud) { %>
+        <div class="tags-head"><span class="tags-head__cmd">ls tags/ --count</span></div>
+        <div class="tags-grid">
+            <% site.tags.sort('length', -1).each(function (tag) { %>
+                <a class="tag-card" href="<%= url_for(tag.path) %>">
+                    <span class="tag-card__top">
+                        <span class="tag-card__name"><%= tag.name %></span>
+                        <span class="tag-card__count"><%= tag.length %></span>
+                    </span>
+                    <span class="tag-card__bar" style="--ratio: <%= Math.round(tag.length / totalPosts * 100) %>%"></span>
+                </a>
+            <% }); %>
+        </div>
     <% } else { %>
-        <main class="main">
-            <%- partial('_partial/post/post-list') %>
-        </main>
+        <div class="tags-single__head">
+            <span class="tags-single__name"><%= page.tag %></span>
+            <span class="tags-single__count">共 <%= tagCount %> 篇</span>
+        </div>
+        <%- partial('_partial/post/post-list', {showFilter: false}) %>
     <% } %>
-<% } %>
+</main>

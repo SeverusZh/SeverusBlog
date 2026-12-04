@@ -1,0 +1,20 @@
+<div class="palette" id="palette" hidden>
+    <div class="palette__backdrop" data-palette-close></div>
+    <div class="palette__panel" role="dialog" aria-modal="true" aria-label="命令面板">
+        <div class="palette__head">
+            <span class="palette__prompt" aria-hidden="true">&gt;</span>
+            <input class="palette__input" id="palette-input" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="搜索文章、标签，或输入命令…" aria-label="搜索文章、标签或命令">
+            <kbd>Esc</kbd>
+        </div>
+        <div class="palette__body">
+            <div id="palette-groups"></div>
+            <p class="palette__empty" id="palette-empty" hidden>没有匹配的结果</p>
+        </div>
+        <div class="palette__foot">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+        </div>
+    </div>
+</div>

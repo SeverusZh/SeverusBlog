@@ -1,0 +1,141 @@
+// =====================================================================
+// TOC — 右侧固定目录树 + 滚动高亮 + 移动端抽屉
+// =====================================================================
+
+.post-side
+  position sticky
+  top calc(var(--header-h) + var(--space-5))
+  max-height calc(100vh - var(--header-h) - var(--space-7))
+  overflow hidden auto
+
+  @media screen and (max-width: 1080px)
+    display none
+
+.toc-card
+  padding var(--space-4)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-radius var(--radius-lg)
+
+.toc-card__title
+  display flex
+  align-items center
+  gap var(--space-2)
+  margin-bottom var(--space-3)
+  padding-bottom var(--space-2)
+  font-size var(--fs-xs)
+  letter-spacing .08em
+  text-transform uppercase
+  color var(--text-faint)
+  border-bottom 1px solid var(--border-soft)
+
+  &::before
+    content '§'
+    color var(--accent-muted)
+
+.toc
+  margin 0
+  padding 0
+  list-style none
+
+.toc-child
+  margin 0
+  padding-left var(--space-3)
+  list-style none
+
+.toc-item
+  position relative
+
+.toc-link
+  display block
+  padding .28em var(--space-2)
+  color var(--text-muted)
+  border-left 1px solid var(--border-soft)
+  border-radius 0 var(--radius-sm) var(--radius-sm) 0
+  line-height 1.55
+  transition color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)
+
+  &:hover
+    color var(--accent)
+    background var(--accent-wash)
+
+  &.is-active
+    color var(--accent)
+    background var(--accent-wash)
+    border-left-color var(--accent)
+    box-shadow inset 2px 0 0 var(--accent)
+
+.toc-number
+  color var(--text-faint)
+  margin-right .3em
+
+.toc-text
+  word-break break-word
+
+.toc-level-3 .toc-link
+  padding-left var(--space-3)
+
+.toc-level-4 .toc-link,
+.toc-level-5 .toc-link,
+.toc-level-6 .toc-link
+  padding-left var(--space-4)
+  color var(--text-faint)
+
+// 移动端抽屉
+.toc-drawer
+  position fixed
+  inset 0
+  z-index 70
+  display flex
+  align-items flex-end
+  justify-content center
+
+  &[hidden]
+    display none
+
+.toc-drawer__backdrop
+  position absolute
+  inset 0
+  background var(--bg-overlay)
+  backdrop-filter blur(4px)
+  -webkit-backdrop-filter blur(4px)
+
+.toc-drawer__panel
+  position relative
+  width min(560px, 100%)
+  max-height 72vh
+  overflow auto
+  padding var(--space-5)
+  background var(--bg-surface)
+  border 1px solid var(--border)
+  border-bottom 0
+  border-radius var(--radius-lg) var(--radius-lg) 0 0
+  box-shadow var(--shadow-pop)
+  animation drawer-up var(--dur) var(--ease)
+
+@keyframes drawer-up
+  from
+    transform translateY(16px)
+    opacity 0
+  to
+    transform translateY(0)
+    opacity 1
+
+@media (prefers-reduced-motion: reduce)
+  .toc-drawer__panel
+    animation none
+
+.toc-drawer__head
+  display flex
+  align-items center
+  justify-content space-between
+  margin-bottom var(--space-3)
+  padding-bottom var(--space-2)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  letter-spacing .08em
+  text-transform uppercase
+  color var(--text-faint)
+  border-bottom 1px solid var(--border-soft)

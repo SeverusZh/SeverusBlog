@@ -9,6 +9,7 @@ hexo.extend.generator.register('searchdb', (locals) => {
 
     const pathFn = require('path');
     const { stripHTML } = require('hexo-util');
+    const content = require('../lib/content');
 
     if (pathFn.extname(config.path) !== '.json') {
         return;
@@ -16,7 +17,7 @@ hexo.extend.generator.register('searchdb', (locals) => {
 
     const url_for = hexo.extend.helper.get('url_for').bind(hexo);
 
-    const parse = (item) => {
+    const parse = (item, type) => {
         let _item = {};
         if (item.title) _item.title = item.title;
         if (item.date) _item.date = item.date;
@@ -41,6 +42,16 @@ hexo.extend.generator.register('searchdb', (locals) => {
                 .replace(/\s+/g, ' ')
                 .replace(new RegExp('(https?|ftp|file)://[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]', 'g'), '');
         }
+        // ---- 扩展字段（新增，不影响既有键）----
+        _item.type = type;
+        if (item.date) {
+            _item.dateStr = (typeof item.date.format === 'function')
+                ? item.date.format('YYYY-MM-DD')
+                : String(item.date).slice(0, 10);
+        }
+        _item.excerpt = content.excerpt(item.content, 140);
+        _item.wordCount = content.wordCount(item.content);
+        _item.readingTime = content.readingMinutes(_item.wordCount);
         return _item;
     };
 
@@ -66,12 +77,12 @@ hexo.extend.generator.register('searchdb', (locals) => {
 
     if (posts) {
         posts.each((post) => {
-            res.push(parse(post));
+            res.push(parse(post, 'post'));
         });
     }
     if (pages) {
         pages.each((page) => {
-            res.push(parse(page));
+            res.push(parse(page, 'page'));
         });
     }
 

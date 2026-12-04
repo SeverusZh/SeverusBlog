@@ -1,0 +1,170 @@
+// =====================================================================
+// Command Palette — Cmd/Ctrl + K 全局命令面板
+// =====================================================================
+
+.palette
+  position fixed
+  inset 0
+  z-index 90
+  display flex
+  align-items flex-start
+  justify-content center
+  padding var(--space-6) var(--space-4) var(--space-4)
+
+  &[hidden]
+    display none
+
+.palette__backdrop
+  position absolute
+  inset 0
+  background var(--bg-overlay)
+  backdrop-filter blur(6px)
+  -webkit-backdrop-filter blur(6px)
+
+.palette__panel
+  position relative
+  width min(640px, 100%)
+  max-height min(70vh, 560px)
+  display flex
+  flex-direction column
+  background var(--bg-surface)
+  border 1px solid var(--border-strong)
+  border-radius var(--radius-lg)
+  box-shadow var(--shadow-pop), 0 0 40px -18px var(--accent-glow)
+  overflow hidden
+  animation palette-in var(--dur) var(--ease)
+
+@keyframes palette-in
+  from
+    transform translateY(-8px) scale(.99)
+    opacity 0
+  to
+    transform translateY(0) scale(1)
+    opacity 1
+
+@media (prefers-reduced-motion: reduce)
+  .palette__panel
+    animation none
+
+.palette__head
+  display flex
+  align-items center
+  gap var(--space-3)
+  padding var(--space-4)
+  border-bottom 1px solid var(--border-soft)
+
+.palette__prompt
+  font-family var(--font-mono)
+  font-size var(--fs-sm)
+  color var(--accent)
+
+.palette__input
+  flex 1 1 auto
+  min-width 0
+  padding 0
+  font-family var(--font-mono)
+  font-size var(--fs-sm)
+  color var(--text-body)
+  background transparent
+  border 0
+  outline none
+
+  &::placeholder
+    color var(--text-faint)
+
+.palette__body
+  flex 1 1 auto
+  overflow-y auto
+  padding var(--space-2)
+
+.palette__group
+  padding var(--space-2) var(--space-3) var(--space-1)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  letter-spacing .08em
+  text-transform uppercase
+  color var(--text-faint)
+
+.palette__list
+  margin 0
+  padding 0
+  list-style none
+
+.palette__item
+  display flex
+  align-items center
+  gap var(--space-3)
+  padding var(--space-2) var(--space-3)
+  border-radius var(--radius)
+  cursor pointer
+  transition background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease)
+
+  &[aria-selected="true"]
+    background var(--accent-wash)
+    color var(--accent)
+
+.palette__item-icon
+  flex 0 0 auto
+  width 16px
+  height 16px
+  color var(--text-faint)
+
+  .palette__item[aria-selected="true"] &
+    color var(--accent)
+
+.palette__item-main
+  flex 1 1 auto
+  min-width 0
+
+.palette__item-title
+  font-size var(--fs-sm)
+  color var(--text-strong)
+  white-space nowrap
+  overflow hidden
+  text-overflow ellipsis
+
+  mark
+    padding 0 .1em
+    color var(--accent)
+    background transparent
+
+.palette__item-sub
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+  white-space nowrap
+  overflow hidden
+  text-overflow ellipsis
+
+.palette__item-hint
+  flex 0 0 auto
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+
+.palette__empty
+  margin 0
+  padding var(--space-6) var(--space-4)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+  text-align center
+
+  &[hidden]
+    display none
+
+.palette__foot
+  display flex
+  flex-wrap wrap
+  gap var(--space-4)
+  padding var(--space-3) var(--space-4)
+  font-family var(--font-mono)
+  font-size var(--fs-xs)
+  color var(--text-faint)
+  background var(--bg-sunken)
+  border-top 1px solid var(--border-soft)
+
+.palette__foot span
+  display inline-flex
+  align-items center
+  gap var(--space-1)
